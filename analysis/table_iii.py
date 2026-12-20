@@ -12,7 +12,7 @@ WINDOWS = ((9, 21), (11, 25), (13, 27))
 
 
 def fit(columns, target):
-    """Unweighted least squares with unit-norm columns (Supplemental Sec. S10.D)."""
+    """Unweighted least squares with unit-norm columns (Supplemental Sec. S9.D)."""
     matrix = np.column_stack(columns)
     norms = np.linalg.norm(matrix, axis=0)
     if (not np.all(np.isfinite(matrix)) or not np.all(np.isfinite(target))
@@ -41,7 +41,7 @@ def fit_response(eps, chi):
 
 
 def prediction():
-    """Prediction row from the printed angular coefficients and Supplemental Sec. S10.A."""
+    """Prediction row from the printed angular coefficients and Supplemental Sec. S9.A."""
     s0 = 1.0062378251027815
     c2, c4, c4L = -1.0400268540013, -5.42578102093, -7.2498374829006
     c6L, c6LL = -19.582063798, -2.6646965942901
@@ -76,7 +76,7 @@ def grid_fits(model):
 def check_reference(fits):
     """Regression checks for the published windows, never constraints on fits."""
     expected = np.asarray(prediction())
-    # Wide enough for observed grid/window variation in Supplemental Sec. S10.D.
+    # Wide enough for observed grid/window variation in Supplemental Sec. S9.D.
     # W1 and K1 are checked individually; a common error can cancel in the ratio.
     budgets = np.array([1e-5, .05, .3, 1e-5, 5.])
     for label, nw, nk, row in fits:

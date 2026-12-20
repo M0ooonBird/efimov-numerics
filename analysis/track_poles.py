@@ -1,4 +1,4 @@
-"""Reproduce the lower-half-plane continuation in Supplemental Sec. S10.C.
+"""Reproduce the lower-half-plane continuation in Supplemental Sec. S9.C.
 
 Run python analysis/track_poles.py for the contour comparison or add
 --cutoff for the branch comparison. Only the diagnostics after each
@@ -14,7 +14,7 @@ S = 2*s0/(s0 + 1.040026854001315)
 
 
 def approximations(e, log_e):
-    """Bound energy through quadratic and cubic order, Supplemental Sec. S10.A."""
+    """Bound energy through quadratic and cubic order, Supplemental Sec. S9.A."""
     q, r = 7.249837482900612/(4*s0), 1/12 + 5.42578102093/(2*s0)
     d, f, g = 2.664696594290066/(8*s0), 19.582063798/(4*s0), 1/45 + 0.961388495/(2*s0)
     # theta^2 = S*e + u*e^2 + v*e^3, with logarithmic coefficients.

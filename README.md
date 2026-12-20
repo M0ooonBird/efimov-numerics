@@ -37,15 +37,15 @@ python run.py all --list
 | Command | Calculation | Where to look |
 |---|---|---|
 | `python run.py demo` | Principal-value integral and two STM resolutions | Sec. II, `delta_example.log` and `radial_demo.log` |
-| `python run.py threshold` | Two high-precision STM spectra, weighted fits, Mellin moments and leading logarithms | Table I, Supplemental Table S2, `threshold-coefficients.csv` |
-| `python run.py angles` | Fixed-angle spectra, published parametrizations and first tolerance crossings | Table II, Supplemental Tables S4–S5, `compare_threshold_fits.log` and `range_check.log` |
-| `python run.py poles` | Three regulator grids, outgoing poles and implicit derivatives on the bound side | Table III, `table_iii.log` and `check.log` |
-| `python run.py contours` | Continuation along complex detuning arcs and the cutoff comparison | Supplemental Sec. S10.C, `track_poles.log` and `track_poles_--cutoff.log` |
-| `python run.py eighth` | Lower-order fits and the odd-power tests | Supplemental Table S1 and Sec. S6, `eighth_fit.log` and `eighth_fit_--odd-only.log` |
-| `python run.py global` | STM grids, Fredholm quadrature, conformal expansion and the atom-dimer cusp | Supplemental Sec. S9.D, `global-errors.txt`, `degree-errors.txt` and `edge_check.log` |
-| `python run.py singularities` | Outgoing angular pole and the separate crossing at fixed logarithm | Supplemental Secs. S8.B and S8.D, `angular_pole_--ultra.log` and `angular_diagnostics_--fixed.log` |
-| `python run.py modes` | Mode transfer, Cauchy coefficients and contour tests | Supplemental Sec. S8.D, `partial-*.txt`, `large-order.txt` and `*-scan.txt` |
-| `python run.py kernel` | Integral identities, diagonal evolution and the Jacobi continued fraction | Supplemental Sec. S9.E, `integrability_checks.log` and `jacobi_phase.log` |
+| `python run.py threshold` | Two high-precision STM spectra, weighted fits, Mellin moments and leading logarithms | Table I, Supplemental Secs. S6.B–S6.C and Table S3, `threshold-coefficients.csv` |
+| `python run.py angles` | Fixed-angle spectra, published parametrizations and first tolerance crossings | Table II, Supplemental Sec. S6.A and Tables S5–S6, `compare_threshold_fits.log` and `range_check.log` |
+| `python run.py poles` | Three regulator grids, outgoing poles and implicit derivatives on the bound side | Table III, Supplemental Sec. S9.D and Table S9, `table_iii.log` and `check.log` |
+| `python run.py contours` | Continuation along complex detuning arcs and the cutoff comparison | Supplemental Sec. S9.C and Table S8, `track_poles.log` and `track_poles_--cutoff.log` |
+| `python run.py eighth` | Lower-order fits and the odd-power tests | Supplemental Sec. S7.B and Table S2, `eighth_fit.log` and `eighth_fit_--odd-only.log` |
+| `python run.py global` | STM grids, Fredholm quadrature, conformal expansion and the atom-dimer cusp | Supplemental Sec. S11.D and Table S12, `global-errors.txt`, `degree-errors.txt` and `edge_check.log` |
+| `python run.py singularities` | Outgoing angular pole and the separate crossing at fixed logarithm | Supplemental Secs. S10.B, S10.D and S11.B, `angular_pole_--ultra.log` and `angular_diagnostics_--fixed.log` |
+| `python run.py modes` | Mode transfer, Cauchy coefficients and contour tests | Supplemental Secs. S10.C–S10.D, `partial-*.txt`, `large-order.txt` and `*-scan.txt` |
+| `python run.py kernel` | Integral identities, diagonal evolution and the Jacobi continued fraction | Supplemental Sec. S11.E, `integrability_checks.log` and `jacobi_phase.log` |
 
 `run.py` writes data and per-step logs to `results/`. It sends both standard output and standard error to the terminal and the corresponding log. Elapsed times and exit codes appear in the terminal. A failed step stops the workflow. Rerunning a step replaces files of the same name. The eighth- and twelfth-order spectrum generators write `.txt.part` files and replace the final spectra only after completing the grid. Avoid simultaneous writers to the same files.
 
@@ -57,7 +57,7 @@ After `python run.py poles`, this command reads the six `pole-*.txt` and `bound-
 python analysis/table_iii.py
 ```
 
-After `python run.py threshold`, the two commands below refit the spectra and regenerate `threshold-coefficients.csv` without recomputing either spectrum. For the fixed-data comparison in Supplemental Table S3, see Supplemental Sec. S11.B.
+After `python run.py threshold`, the two commands below refit the spectra and regenerate `threshold-coefficients.csv` without recomputing either spectrum. For the fixed-data comparison in Supplemental Table S4, see Supplemental Secs. S6.B and S7.C.
 
 ```sh
 python analysis/twelfth_fit.py
@@ -118,7 +118,7 @@ python run.py demo
 ```
 
 - `python run.py threshold` 生成高精度能谱，拟合十二阶展开。表 I 的结果见 `results/threshold-coefficients.csv`。
-- `python run.py angles` 复现表 II 和补充材料表 S4、S5 的角度精度比较。
+- `python run.py angles` 复现表 II 和补充材料表 S5、S6 的角度精度比较。
 - `python run.py poles` 独立求解共振极点和束缚态能量导数，复现表 III。已有数据可用 `python analysis/table_iii.py` 直接重拟合。
 - `python run.py tables` 依次完成上述三项。`python run.py all --list` 列出全部 31 个步骤，去掉 `--list` 即可执行。
 - `python -B -m unittest discover -s tests -v` 运行测试。其中 10 项无需计算数据，另 5 项会在缺少相应输入时跳过。执行完 `python run.py all` 后再运行测试，可覆盖全部 15 项。

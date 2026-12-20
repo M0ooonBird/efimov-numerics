@@ -156,7 +156,7 @@ class WorkflowTests(unittest.TestCase):
 
     @unittest.skipUnless((DATA/"comparison-7.txt").exists(),"run angles first")
     def test_angular_grid_errors(self):
-        # Recompute Table II and the phase-error crossings in Table S4.
+        # Recompute Table II and the phase-error crossings in Table S5.
         for branch in (6,7):
             t,delta=np.loadtxt(DATA/f"comparison-{branch}.txt").T
             keep=(t>=.01) & (t<=.55)

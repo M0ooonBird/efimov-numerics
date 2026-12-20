@@ -1,4 +1,4 @@
-"""Fit free endpoint coefficients. Use --odd-only to check Sec. S6.B."""
+"""Fit free endpoint coefficients. Use --odd-only to check Sec. S7.B."""
 import argparse
 from paths import DATA
 import mpmath as mp
@@ -60,7 +60,7 @@ def value(coeff,t,top):
 
 @mp.workdps(96)
 def odd_windows(data):
-    """Supplement S6.B. Zero-based indices, 28 even and 9 odd columns."""
+    """Supplement S7.B. Zero-based indices, 28 even and 9 odd columns."""
     print("branch 9: indices, points, columns, residual dof, theta^7, theta^7 log^3, C4")
     for start in (5,3):
         window = data[start:42]
