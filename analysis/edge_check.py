@@ -1,4 +1,4 @@
-"""Check the matched real phase near the atom-dimer cusp (Supplemental Sec. S11.D).
+"""Check the matched real phase near the atom-dimer cusp (Supplemental Sec. S7.C).
 
 The original comparison uses 191 saved angles. The additional angles are
 evaluated directly by both solvers without changing the interpolation.
